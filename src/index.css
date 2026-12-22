@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --color-obsidian: #050505;
+  --color-surface: #0e0e0e;
+  --color-surface-elevated: #141414;
+  --color-accent: #ff6b00;
+  --color-accent-hover: #ff7e24;
+  --color-muted: #a3a3a3;
+}
+
+@layer base {
+  html {
+    background-color: #050505;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #050505;
+    color: #ffffff;
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a {
+    outline-offset: 3px;
+  }
+}
+
+/* Precision 3D stage helpers for hardware NFC mockups */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Brushed metallic & matte obsidian micro-textures using pure CSS */
+.surface-matte-card {
+  background:
+    radial-gradient(120% 90% at 15% 10%, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #161616 0%, #090909 52%, #111111 100%);
+}
+
+.surface-brushed-metal {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(110% 80% at 22% 14%, rgba(255, 107, 0, 0.12) 0%, rgba(255, 107, 0, 0) 52%),
+    linear-gradient(145deg, #1d1d1d 0%, #0b0b0b 55%, #161616 100%);
+}
+
+.surface-smoked-acrylic {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 34%, rgba(10, 10, 10, 0.88) 70%, rgba(5, 5, 5, 0.96) 100%);
+  backdrop-filter: blur(8px);
+}
+
+.hairline-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth compositor-only luxury ambient motion */
+@keyframes thm-float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes thm-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes thm-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes thm-nfc-wave {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes thm-sheen-glide {
+  0% {
+    transform: translate3d(-135%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.22;
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(175%, 0, 0) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-thm-float {
+  animation: thm-float-slow 6.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform;
+}
+
+.animate-thm-orbit {
+  animation: thm-orbit-slow 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-thm-orbit-reverse {
+  animation: thm-orbit-reverse 46s linear infinite;
+  will-change: transform;
+}
+
+.animate-thm-nfc-wave {
+  animation: thm-nfc-wave 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-thm-sheen {
+  animation: thm-sheen-glide 5.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes thm-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-thm-marquee {
+  animation: thm-marquee 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-thm-marquee:hover {
+  animation-play-state: paused;
+}
+
+.surface-carbon-edge {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 107, 0, 0.25),
+    0 28px 70px -18px rgba(0, 0, 0, 0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
